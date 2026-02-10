@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaproszenie ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 { color: #ff4d4d; font-size: 2.5rem; padding: 0 20px; }
+        .buttons { margin-top: 30px; position: relative; width: 100%; height: 150px; }
+        button {
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #ff4d8d; color: white; }
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(50px);
+        }
+        #counter { margin-top: 40px; font-weight: bold; color: #ff4d4d; font-size: 1.1rem; }
+        #success { display: none; }
+    </style>
+</head>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaproszenie ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 { color: #ff4d4d; font-size: 2.2rem; padding: 0 20px; }
+        .buttons { margin-top: 30px; position: relative; width: 100%; height: 100px; }
+        button {
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #ff4d8d; color: white; z-index: 10; }
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(50px);
+        }
+        #counter { margin-top: 40px; font-weight: bold; color: #ff4d4d; }
+        #success { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz">
+        <h1>Zostaniesz moją Walentynką? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">TAK!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NIE</button>
+        </div>
+        <p id="counter">Próby kliknięcia "Nie": <span id="count">0</span></p>
+    </div>
+
+    <div id="success">
+        <h1>Wiedziałem! WOW! 🔥</h1>
+        <p>Wysyłam potwierdzenie...</p>
+        <audio id="myAudio">
+            <source src="wow.mp3" type="audio/mpeg">
+            Twoja przeglądarka nie wspiera audio.
+        </audio>
+    </div>
+
+    <script>
+        let count = 0;
+        const noBtn = document.getElementById('noBtn');
+        const countDisplay = document.getElementById('count');
+        const audio = document.getElementById('myAudio');
+
+        function moveButton() {
+            count++;
+            countDisplay.innerText = count;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            // Odtwarzanie muzyki (zadziała, bo jest wywołane kliknięciem)
+            audio.play().catch(error => console.log("Błąd autostartu:", error));
+            
+            setTimeout(() => {
+                window.location.href = "sms:+48722235722?body=Powiedzialam TAK! WOW!";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
